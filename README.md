@@ -1,136 +1,50 @@
-[Finviz Scraper](https://apify.com/lulzasaur/finviz-scraper?fpr=data)
+[Finviz Scraper](https://apify.com/vmscrapers/finviz-scraper?fpr=data)
 
-Scrape stock screening data from [Finviz.com](https://finviz.com), covering 11,000+ US-listed stocks. Extract overview, valuation, financial, ownership, performance, and technical data with flexible filtering.
+## What does Finviz scraper - financial news and data do?
 
-## Features
+Finviz scraper - financial news and data will enable you to scrape both news and ticker data from [Finviz website](https://finviz.com/) efficiently.
 
-- **6 data views**: Overview, Valuation, Financial, Ownership, Performance, Technical
-- **Signal filters**: Top Gainers, Top Losers, Most Active, Most Volatile, Overbought, Oversold, New High, New Low, Unusual Volume
-- **Sector/Industry filters**: Filter by any of 11 sectors and 140+ industries
-- **Market cap filters**: Mega, Large, Mid, Small, Micro, Nano
-- **Pagination**: Automatically scrapes all pages up to your max results limit
-- **Lightweight**: Uses Cheerio (no browser needed), fast and cost-effective
+Finviz scraper - financial news and data can scrape:
 
-## Input Parameters
+- News articles
+- Ticker data
 
-| Parameter | Type | Default | Description |
-| --- | --- | --- | --- |
-| `view` | select | `overview` | Data view: overview, valuation, financial, ownership, performance, technical |
-| `signal` | select | (none) | Signal filter: top_gainers, top_losers, most_active, etc. |
-| `sector` | select | (any) | Sector: technology, healthcare, financial, energy, etc. |
-| `industry` | string | (any) | Industry code (e.g., `semiconductors`, `biotechnology`) |
-| `marketCap` | select | (any) | Market cap: mega, large, mid, small, micro, nano |
-| `maxResults` | integer | 200 | Max stocks to return (0 = all) |
-| `proxyConfiguration` | object | - | Optional proxy settings |
+## Why scrape Finviz?
 
-## Output Fields by View
+Finviz is a popular financial website with a wide range of users and is a great source of data for investors, traders, and anyone interested in the financial markets.
 
-### Overview (v=111)
+Here are just some of the ways you could use the data scraped from Finviz:
 
-`ticker`, `company`, `sector`, `industry`, `country`, `marketCap`, `pe`, `price`, `change`, `volume`
+- Track market trends
+- Analyze stock performance
+- Monitor news affecting financial markets
+- Research investment opportunities
 
-### Valuation (v=121)
+If you would like more inspiration on how scraping Finviz could help your financial analysis or market research, check out our [financial industry pages](https://apify.com/industries).
 
-`ticker`, `marketCap`, `pe`, `forwardPE`, `peg`, `ps`, `pb`, `pc`, `pfcf`, `epsThisY`, `epsNextY`, `epsPast5Y`, `epsNext5Y`, `salesPast5Y`, `price`, `change`, `volume`
+## How to scrape Finviz
 
-### Financial (v=161)
+It's easy to scrape [Finviz](https://finviz.com/) with Finviz scraper - financial news and data. Just follow these few steps and you'll get your data in a few minutes.
 
-`ticker`, `marketCap`, `dividend`, `roa`, `roe`, `roic`, `currentRatio`, `quickRatio`, `ltDebtEq`, `debtEq`, `grossMargin`, `operMargin`, `profitMargin`, `earnings`, `price`, `change`, `volume`
+1. Click on Try for free.
+2. Enter either ticker URLs or news URLs.
+3. Click on Run.
+4. When Finviz scraper has finished, preview or download your data from the Dataset tab.
 
-### Ownership (v=131)
+The scraper supports two types of URLs:
 
-`ticker`, `marketCap`, `outstanding`, `float`, `insiderOwn`, `insiderTrans`, `instOwn`, `instTrans`, `shortFloat`, `shortRatio`, `avgVolume`, `price`, `change`, `volume`
+- Ticker URLs, for example: `https://finviz.com/quote.ashx?t=AAPL`
+- News pages: for example: [https://finviz.com/news.ashx](https://finviz.com/news.ashx), [https://finviz.com/news.ashx?v=3](https://finviz.com/news.ashx?v=3)
 
-### Performance (v=141)
+## How much will it cost to scrape Finviz?
 
-`ticker`, `perfWeek`, `perfMonth`, `perfQuarter`, `perfHalf`, `perfYTD`, `perfYear`, `perf3Y`, `perf5Y`, `perf10Y`, `volatilityWeek`, `volatilityMonth`, `avgVolume`, `relVolume`, `price`, `change`, `volume`
+Apify gives you $5 free usage credits every month on the [Apify Free plan](https://apify.com/pricing). You can get a certain number of results per month from Finviz scraper for that, so those results will be completely free!
 
-### Technical (v=171)
+## Output dates
 
-`ticker`, `beta`, `atr`, `sma20`, `sma50`, `sma200`, `high52W`, `low52W`, `rsi`, `price`, `change`, `changeFromOpen`, `gap`, `volume`
+All the output dates are in the ISO 8601 format in the UTC timezone. Data on the website are in NYC timezone.
+News articles dates can be defined relatively to the current date, for example: '2 hours', therefore the date in the output dataset can be inaccurate.
 
-## Example Output (Overview)
+## Is it legal to scrape Finviz?
 
-```
-{
-    "ticker": "AAPL",
-    "company": "Apple Inc",
-    "sector": "Technology",
-    "industry": "Consumer Electronics",
-    "country": "USA",
-    "marketCap": "3979.47B",
-    "pe": "34.29",
-    "price": 271.06,
-    "change": "-0.87%",
-    "volume": 38030105,
-    "view": "overview",
-    "scrapedAt": "2026-04-25T12:00:00.000Z"
-}
-```
-
-## Usage Examples
-
-### Get all mega-cap tech stocks (overview)
-
-```
-{
-    "view": "overview",
-    "sector": "technology",
-    "marketCap": "mega",
-    "maxResults": 100
-}
-```
-
-### Get today's top gainers with valuation data
-
-```
-{
-    "view": "valuation",
-    "signal": "ta_topgainers",
-    "maxResults": 50
-}
-```
-
-### Get technical indicators for all stocks
-
-```
-{
-    "view": "technical",
-    "maxResults": 0
-}
-```
-
-### Get semiconductor industry ownership data
-
-```
-{
-    "view": "ownership",
-    "industry": "semiconductors",
-    "maxResults": 500
-}
-```
-
-## Industry Codes
-
-Common industry filter values (use lowercase, no spaces):
-
-- `semiconductors`, `softwareapplication`, `softwareinfrastructure`
-- `biotechnology`, `medicaldevices`, `healthcareplans`
-- `banksregional`, `banksdiversified`, `capitalmarkets`, `creditservices`
-- `oilgasep`, `oilgasintegrated`, `oilgasmidstream`
-- `internetretail`, `internetcontentinformation`
-- `consumerelectronics`, `entertainement`, `restaurants`
-
-## Cost
-
-This scraper uses Cheerio (HTML parsing only, no browser). Typical costs:
-
-- 200 stocks: ~20 seconds, minimal compute
-- All 11,000+ stocks: ~10 minutes, ~550 page fetches
-
-## Notes
-
-- Data is sourced from Finviz's free screener (no Elite subscription needed)
-- Prices and market data reflect market hours / last close
-- Rate limiting is built in (0.5-1s between page requests) to avoid blocks
-- The scraper respects Finviz's pagination (20 rows per page)
+Note that personal data is protected by various regulations around the world, including GDPR in the European Union. Always ensure that you have a legitimate reason to scrape data and comply with relevant laws and regulations. If in doubt, consult legal advice before scraping data from any website. Check out our blog post on [is web scraping legal?](https://blog.apify.com/is-web-scraping-legal/) for more information.
